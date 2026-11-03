@@ -1,0 +1,140 @@
+﻿using HaderaMauiApp.Helpers;
+using HaderaMauiApp.Services;
+
+namespace HaderaMauiApp.Views;
+
+public partial class SignInPage : ContentPage
+{
+	private bool _debugMode => true;
+	private string _userName;
+	private string _password;
+	private bool _entryAsPassword;
+	private DBMokup _db;
+	private string _messageText;
+	private bool _isSignInMessageVisible;
+	private Color _messageColor;
+
+	public string MessageText
+	{
+		get { return _messageText; }
+		set
+		{
+			if (_messageText != value)
+			{
+				_messageText = value;
+				OnPropertyChanged();
+			}		
+		}
+	}
+	public bool IsSignInButtonEnabled
+	{
+		get => !(string.IsNullOrEmpty(UserName) || 
+					string.IsNullOrEmpty(UserPassword));
+	}
+	public bool EntryAsPassword
+	{
+		get { return _entryAsPassword; }
+		set
+		{
+			if (_entryAsPassword != value)
+			{
+				_entryAsPassword = value;
+				OnPropertyChanged();
+			}					
+		}
+	}
+	public string UserName
+	{
+		get { return _userName; }
+		set
+		{
+			if(value != _userName)
+			{
+				_userName = value;
+				OnPropertyChanged();
+				OnPropertyChanged(nameof(IsSignInButtonEnabled));
+			}	
+		}
+	}
+	public string UserPassword
+	{
+		get { return _password; }
+		set
+		{
+			if (value != _password)
+			{
+				_password = value;
+				OnPropertyChanged();
+				OnPropertyChanged(nameof(IsSignInButtonEnabled));
+			}
+		}
+	}
+	public bool IsSignInMessageVisible
+	{
+		get { return _isSignInMessageVisible; }
+		set
+		{
+			if(value != _isSignInMessageVisible)
+			{
+				_isSignInMessageVisible = value;
+				OnPropertyChanged();
+			}
+		}
+	}
+	public Color MessageColor 
+	{ 
+		get { return _messageColor; }
+		set
+		{
+			if(value != _messageColor)
+			{
+				_messageColor = value;
+				OnPropertyChanged();
+			}
+		}
+	}
+
+	public SignInPage()
+	{
+		InitializeComponent();
+		BindingContext = this;
+		EntryAsPassword = true;
+		IsSignInMessageVisible = false;
+		_db = new DBMokup();
+
+		if (_debugMode)
+		{
+			UserName = "admin@mail.com";
+			UserPassword = "admin";
+		}
+	}
+
+	public void TogglePasswordButtonClick(object sender, EventArgs e)
+	{
+		var visBtn = sender as Button;
+		
+		if(!EntryAsPassword)
+			visBtn!.Text = FontHelper.CLOSED_EYE_ICON;
+		else
+			visBtn!.Text = FontHelper.OPEN_EYE_ICON;
+
+		EntryAsPassword = !EntryAsPassword;
+	}
+
+	private void OnSignInButtonClick(object sender, EventArgs e)
+	{
+		IsSignInMessageVisible = true;
+		if (_db.isExist(UserName, UserPassword))
+		{
+			MessageColor = Colors.Green;
+			MessageText = "התחברות הצליחה";
+				
+			//	//Navigate to MainPage
+		}
+		else
+		{
+			MessageColor = Colors.Red;
+			MessageText = "שגיאת התחברות";
+		}
+	}
+}
