@@ -13,7 +13,20 @@ public partial class SignInPage : ContentPage
 	private string _messageText;
 	private bool _isSignInMessageVisible;
 	private Color _messageColor;
+	private string _iconPasswordButton;
 
+	public string IconPasswordButton
+	{
+		get { return _iconPasswordButton; }
+		set
+		{
+			if(value != _iconPasswordButton)
+			{
+				_iconPasswordButton = value;
+				OnPropertyChanged();
+			}
+		}
+	}
 	public string MessageText
 	{
 		get { return _messageText; }
@@ -100,6 +113,8 @@ public partial class SignInPage : ContentPage
 		BindingContext = this;
 		EntryAsPassword = true;
 		IsSignInMessageVisible = false;
+		IconPasswordButton = FontHelper.OPEN_EYE_ICON;
+
 		_db = new DBMokup();
 
 		if (_debugMode)
@@ -110,13 +125,11 @@ public partial class SignInPage : ContentPage
 	}
 
 	public void TogglePasswordButtonClick(object sender, EventArgs e)
-	{
-		var visBtn = sender as Button;
-		
+	{	
 		if(!EntryAsPassword)
-			visBtn!.Text = FontHelper.CLOSED_EYE_ICON;
+			IconPasswordButton = FontHelper.OPEN_EYE_ICON;
 		else
-			visBtn!.Text = FontHelper.OPEN_EYE_ICON;
+			IconPasswordButton = FontHelper.CLOSED_EYE_ICON;
 
 		EntryAsPassword = !EntryAsPassword;
 	}
@@ -129,7 +142,7 @@ public partial class SignInPage : ContentPage
 			MessageColor = Colors.Green;
 			MessageText = "התחברות הצליחה";
 				
-			//	//Navigate to MainPage
+			//Navigate to MainPage
 		}
 		else
 		{

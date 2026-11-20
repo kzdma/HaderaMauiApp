@@ -61,7 +61,7 @@
                     FontFamily="MaterialIcons"
                     FontSize="24"
                     HorizontalOptions="End"
-                    Text="&#xe8f4;"
+                    Text="{Binding IconPasswordButton}"
                     TextColor="White"
                     VerticalOptions="Center" />
             </Grid>
