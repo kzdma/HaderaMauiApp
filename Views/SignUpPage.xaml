@@ -3,144 +3,131 @@
     x:Class="HaderaMauiApp.Views.SignUpPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="SignUpPage">
+    BackgroundColor="{AppThemeBinding Light=#F3F4F6,
+                                      Dark=#0D0D0D}">
 
-    <ContentPage.Background>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-            <GradientStop Offset="0.0" Color="#004FF9" />
-            <GradientStop Offset="1.0" Color="#FFF94C" />
-        </LinearGradientBrush>
-    </ContentPage.Background>
+    <ScrollView>
+        <Grid RowDefinitions="1.5*,3*,1*">
 
-    <Grid ColumnDefinitions="*, 8*,*" RowDefinitions="*, 4*,*">
-        <HorizontalStackLayout
-            Grid.Column=" 1"
-            HorizontalOptions="Center"
-            VerticalOptions="Center">
-
-            <!--  כותרת  -->
-            <Label
-                FontSize="24"
-                Text="Create Account"
-                TextColor="White" />
-
-        </HorizontalStackLayout>
-        <VerticalStackLayout Grid.Row="1" Grid.Column="1">
-
-            <!--  שדה שם פרטי  -->
+            <!--  1. Circular User Avatar  -->
             <Border
-                Margin="0,0,0,10"
-                Padding="10"
-                Stroke="#ccc"
-                StrokeShape="RoundRectangle 8"
-                StrokeThickness="1">
-                <Entry
-                    FontSize="18"
-                    Placeholder="First Name"
-                    Text=""
-                    TextColor="Wheat" />
+                Margin="0,0,0,8"
+                HeightRequest="150"
+                HorizontalOptions="Center"
+                Stroke="#10B981"
+                StrokeShape="RoundRectangle 75"
+                StrokeThickness="2"
+                WidthRequest="150">
+
+                <ImageButton Aspect="AspectFill" Source="shifu.png" />
             </Border>
 
-            <!--  שדה שם משפחה  -->
-            <Border
-                Margin="0,0,0,10"
-                Padding="10"
-                Stroke="#ccc"
-                StrokeShape="RoundRectangle 8"
-                StrokeThickness="1">
-                <Entry
-                    FontSize="18"
-                    Placeholder="Last Name"
-                    Text=""
-                    TextColor="Wheat" />
-            </Border>
+            <VerticalStackLayout
+                Grid.Row="1"
+                Padding="20"
+                Spacing="12"
+                VerticalOptions="Center">
 
-            <!--  שדה דואל  -->
-            <Border
-                Margin="0,0,0,10"
-                Padding="10"
-                Stroke="#ccc"
-                StrokeShape="RoundRectangle 8"
-                StrokeThickness="1">
-                <Entry
-                    FontSize="18"
-                    Keyboard="Email"
-                    Placeholder="Email"
-                    Text=""
-                    TextColor="Wheat" />
-            </Border>
+                <!--  2 & 3. First Name & Last Name Side-by-Side  -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="First Name"
+                            TextColor="#4B5563" />
+                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                            <Entry Placeholder="Moshe" />
+                        </Border>
+                    </VerticalStackLayout>
 
-            <!--  שדה סיסמה  -->
-            <Border
-                Margin="0,0,0,10"
-                Stroke="#ccc"
-                StrokeShape="RoundRectangle 8"
-                StrokeThickness="1">
-                <Grid
-                    Padding="10"
-                    ColumnDefinitions="*,Auto"
-                    VerticalOptions="Center">
-                    <Entry
-                        x:Name="PasswordEntry"
-                        BackgroundColor="Transparent"
-                        FontSize="18"
-                        IsPassword="True"
-                        Placeholder="Password"
-                        Text=""
-                        TextColor="Wheat"
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="Last Name"
+                            TextColor="#4B5563" />
+                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                            <Entry Placeholder="Rabbeinu" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!--  4. Email  -->
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="Email"
+                        TextColor="#4B5563" />
+                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Entry Keyboard="Email" Placeholder="admin@israel.co.il" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  5. Password  -->
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="Password"
+                        TextColor="#4B5563" />
+                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Entry IsPassword="True" Placeholder="••••••••" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  6. Mobile  -->
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Text="Mobile Number"
+                        TextColor="#4B5563" />
+                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
+                        <Entry Keyboard="Telephone" Placeholder="0525550123" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <!--  10. SignUp Error Message  -->
+                <Label
+                    x:Name="ErrorLabel"
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    IsVisible="true"
+                    Text="Error: This email is already registered."
+                    TextColor="#DC2626" />
+
+                <!--  7. SignUp Button  -->
+                <Button
+                    Margin="0,8,0,0"
+                    CornerRadius="8"
+                    FontAttributes="Bold"
+                    HeightRequest="48"
+                    IsEnabled="False"
+                    Text="Sign Up"
+                    TextColor="White" />
+
+                <!--  8 & 9. Have an account? + SignIn  -->
+                <HorizontalStackLayout
+                    Margin="0,4,0,0"
+                    HorizontalOptions="Center"
+                    Spacing="5">
+                    <Label
+                        FontSize="14"
+                        Text="Have an account?"
                         VerticalOptions="Center" />
                     <Button
-                        Margin="5,0,0,0"
                         Padding="0"
                         BackgroundColor="Transparent"
-                        FontFamily="MaterialIcons"
-                        FontSize="24"
-                        HorizontalOptions="End"
-                        Text="&#xe8f4;"
-                        TextColor="White"
-                        VerticalOptions="Center" />
-                </Grid>
-            </Border>
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        HeightRequest="30"
+                        Text="Sign In"
+                        TextColor="#10B981" />
+                </HorizontalStackLayout>
 
-            <!--  שדה מספר נייד  -->
-            <Border
-                Margin="0,0,0,10"
-                Padding="10"
-                Stroke="#ccc"
-                StrokeShape="RoundRectangle 8"
-                StrokeThickness="1">
-                <Entry
-                    FontSize="18 "
-                    Keyboard="Telephone"
-                    Placeholder="Mobile"
-                    Text=""
-                    TextColor="Wheat" />
-            </Border>
-
-            <!--  כפתור כניסה  -->
-            <Button
-                CornerRadius="8"
-                FontSize="20"
-                HeightRequest="70"
-                Text="Sign Up"
-                TextColor="White" />
-
-            <!--  Already have an account?  -->
-            <HorizontalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
-                <Label
-                    Margin="14,0,0,0"
-                    FontSize="16"
-                    Text="Already have an account?"
-                    TextColor="White"
-                    VerticalTextAlignment="Center" />
-                <Button
-                    BackgroundColor="Transparent"
-                    FontSize="16"
-                    Text="SignIn"
-                    TextColor="BlueViolet" />
-            </HorizontalStackLayout>
-        </VerticalStackLayout>
-    </Grid>
-
-
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
 </ContentPage>
