@@ -1,19 +1,31 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="HaderaMauiApp.Views.SignUpPage"
+    x:Class="HaderaMauiApp.Views.SignUpView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    BackgroundColor="{AppThemeBinding Light=#F3F4F6,
-                                      Dark=#0D0D0D}">
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:views="clr-namespace:HaderaMauiApp.ViewModels"
+    x:DataType="views:SignUpViewModel"
+    Style="{StaticResource AquaMarineGradientPageStyle}"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="Red" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="BlueViolet" />
+        </Style>
+    </ContentPage.Resources>
 
     <ScrollView>
         <Grid RowDefinitions="1.5*,3*,1*">
 
             <!--  1. Circular User Avatar  -->
             <Border
-                Margin="0,0,0,8"
+                Margin="0,30,0,8"
                 HeightRequest="150"
-                HorizontalOptions="Center"
+                HorizontalOptions="Center"              
                 Stroke="#10B981"
                 StrokeShape="RoundRectangle 75"
                 StrokeThickness="2"
@@ -37,7 +49,9 @@
                             Text="First Name"
                             TextColor="#4B5563" />
                         <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                            <Entry Placeholder="Moshe" />
+                            <Entry 
+                                Placeholder="Moshe"
+                                Text="{Binding FirstName}"/>
                         </Border>
                     </VerticalStackLayout>
 
@@ -61,7 +75,15 @@
                         Text="Email"
                         TextColor="#4B5563" />
                     <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                        <Entry Keyboard="Email" Placeholder="admin@israel.co.il" />
+                        <Entry Keyboard="Email" Placeholder="admin@israel.co.il">
+
+                            <Entry.Behaviors>
+                                <toolkit:EmailValidationBehavior
+                                    Flags=" ValidateOnValueChanged "
+                                    InvalidStyle="{StaticResource InvalidEntryStyle}"
+                                    ValidStyle="{StaticResource ValidEntryStyle}"/>
+                            </Entry.Behaviors>
+                        </Entry>
                     </Border>
                 </VerticalStackLayout>
 

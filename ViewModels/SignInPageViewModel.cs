@@ -1,5 +1,8 @@
-﻿using HaderaMauiApp.Helpers;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using HaderaMauiApp.Helpers;
 using HaderaMauiApp.Services;
+using HaderaMauiApp.Views;
+using Microsoft.Maui.Controls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,10 +12,10 @@ using System.Windows.Input;
 
 namespace HaderaMauiApp.ViewModels
 {
-	public class SignInPageViewModel : ViewModelBase
+	public class SignInPageViewModel : ObservableObject
 	{
 		#region Properties
-		private bool _debugMode => true;
+		private INavigation _navigation;		
 		private string? _userName;
 		private string? _password;
 		private bool _entryAsPassword;
@@ -116,11 +119,14 @@ namespace HaderaMauiApp.ViewModels
 
 		public ICommand ShowPasswordCommand { get; }
 		public ICommand SignInCommand { get; }
+		public ICommand GoToSignUpCommand { get; }
 
 		#endregion
 
-		public SignInPageViewModel()
+		#region Methods
+		public SignInPageViewModel(INavigation navigation)
 		{
+			_navigation = navigation;
 			EntryAsPassword = true;
 			IsSignInMessageVisible = false;
 			IconPasswordButton = FontHelper.OPEN_EYE_ICON;
@@ -129,14 +135,14 @@ namespace HaderaMauiApp.ViewModels
 
 			ShowPasswordCommand = new Command(TogglePasswordButtonClick);
 			SignInCommand = new Command(OnSignInButtonClick);
+			GoToSignUpCommand = new Command(GoToSignUp);
 
-			if (_debugMode)
+			if ((App.Current as App)!.DebugMode)
 			{
 				UserName = "admin@mail.com";
 				UserPassword = "admin";
 			}
 		}
-
 		public void TogglePasswordButtonClick()
 		{
 			if (!EntryAsPassword)
@@ -146,16 +152,15 @@ namespace HaderaMauiApp.ViewModels
 
 			EntryAsPassword = !EntryAsPassword;
 		}
-
 		private void OnSignInButtonClick()
 		{
 			IsSignInMessageVisible = true;
-			if (_db.isExist(UserName, UserPassword))
+			if (_db!.isExist(UserName, UserPassword))
 			{
-				MessageColor = Colors.Green;
-				MessageText = "התחברות הצליחה";
-
 				//Navigate to MainPage
+				//Get User details from DB and set to CurrentUser
+				(App.Current as App)!.CurrentUser = _db.GetUser(UserName, UserPassword);
+				Application.Current.Windows[0].Page = new AppShell();
 			}
 			else
 			{
@@ -163,6 +168,11 @@ namespace HaderaMauiApp.ViewModels
 				MessageText = "שגיאת התחברות";
 			}
 		}
+		private async void GoToSignUp()
+		{
+			await _navigation.PushAsync(new SignUpView());
+		}
+		#endregion
 
 	}
 }

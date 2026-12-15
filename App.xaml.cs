@@ -1,19 +1,22 @@
-﻿using HaderaMauiApp.Views;
+﻿using HaderaMauiApp.Models;
+using HaderaMauiApp.Views;
 
 namespace HaderaMauiApp
 {
     public partial class App : Application
     {
-        public App()
+		public AppUser? CurrentUser { get; set; } = null;
+		public bool DebugMode { get; set; } = true; // Set to false for production
+
+		public App()
         {
             InitializeComponent();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            //return new Window(new AppShell());
-            //return new Window(new SignInPage());
-            return new Window(new SignUpPage());
+			var navPage = new NavigationPage(new SignInPage());
+			return new Window(navPage);
 		}
     }
 } 

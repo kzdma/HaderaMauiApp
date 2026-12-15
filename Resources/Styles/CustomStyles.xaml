@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!--  PurpleBlueCyanGradient  -->
+    <Style x:Key="GradientPageStyle" TargetType="ContentPage">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0.0" Color="Purple" />
+                    <GradientStop Offset="0.5" Color="#3a7bd5" />
+                    <GradientStop Offset="1.0" Color="LightCyan" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  MirageGradient  -->
+    <Style x:Key="AquaMarineGradientPageStyle" TargetType="ContentPage">
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0.0" Color="#16222A" />
+                    <GradientStop Offset="1.0" Color="#3A6073" />
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

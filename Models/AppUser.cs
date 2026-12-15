@@ -10,5 +10,6 @@ namespace HaderaMauiApp.Models
 	{
 		public string? UserEmail { get; set; }
 		public string? UserPassword { get; set; }
+		public bool IsAdmin { get; set; } = false;
 	}
 }

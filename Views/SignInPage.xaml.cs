@@ -9,7 +9,11 @@ public partial class SignInPage : ContentPage
 	public SignInPage()
 	{
 		InitializeComponent();
-		BindingContext = new SignInPageViewModel();		
+		BindingContext = new SignInPageViewModel(this.Navigation);		
 	}
 
+	private void ContentPage_NavigatedFrom(object sender, NavigatedFromEventArgs e)
+	{
+
+    }
 }

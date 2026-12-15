@@ -5,15 +5,16 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:HaderaMauiApp.ViewModels"
     x:DataType="views:SignInPageViewModel"
-    Title="SignInPage">
+    Style="{StaticResource GradientPageStyle}"
+    NavigationPage.HasNavigationBar="False">
 
-    <ContentPage.Background>
+    <!--<ContentPage.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
             <GradientStop Offset="0.0" Color="Purple" />
             <GradientStop Offset="0.5" Color="#3a7bd5" />
             <GradientStop Offset="1.0" Color="LightCyan" />
         </LinearGradientBrush>
-    </ContentPage.Background>
+    </ContentPage.Background>-->
 
     <VerticalStackLayout
         Padding="30"
@@ -66,7 +67,15 @@
                     VerticalOptions="Center" />
             </Grid>
         </Border>
-
+        
+        <!-- שגיאה -->
+        <Label
+            FontSize="45"
+            HorizontalTextAlignment="Center"
+            IsVisible="{Binding IsSignInMessageVisible}"
+            Text="{Binding MessageText}"
+            TextColor="{Binding MessageColor}" />
+        
         <!--  התחברות  -->
         <Button
             Command="{Binding SignInCommand}"
@@ -77,13 +86,22 @@
             Text="חיבור"
             TextColor="White" />
 
-        <!--  שגיאה  -->
-        <Label
-            FontSize="45"
-            HorizontalTextAlignment="Center"
-            IsVisible="{Binding IsSignInMessageVisible}"
-            Text="{Binding MessageText}"
-            TextColor="{Binding MessageColor}" />
+        <HorizontalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <Label
+                FontSize="16"
+                VerticalOptions="Center"
+                Text="Don't have an account?"/>
+            <Button
+                FontSize="18"
+                BackgroundColor="Transparent"
+                Text="SignUp"
+                Command="{Binding GoToSignUpCommand}"/>
+            
+        </HorizontalStackLayout>
+
+
 
     </VerticalStackLayout>
 </ContentPage>
