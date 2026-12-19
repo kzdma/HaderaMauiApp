@@ -14,7 +14,7 @@ namespace HaderaMauiApp.ViewModels
 
         public SignUpViewModel()
         {
-            FirstName = "Bad Cartel Team";
+            
         }
     }
 }

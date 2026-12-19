@@ -1,31 +1,30 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
-    x:Class="HaderaMauiApp.Views.SignUpView"
+    x:Class="HaderaMauiApp.Views.SignUpPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
     xmlns:views="clr-namespace:HaderaMauiApp.ViewModels"
-    x:DataType="views:SignUpViewModel"
-    Style="{StaticResource AquaMarineGradientPageStyle}"
-    NavigationPage.HasNavigationBar="False">
+    x:DataType="views:SignUpPageViewModel"
+    NavigationPage.HasNavigationBar="False"
+    Style="{StaticResource MirageGradient}">
 
     <ContentPage.Resources>
         <Style x:Key="InvalidEntryStyle" TargetType="Entry">
             <Setter Property="TextColor" Value="Red" />
         </Style>
         <Style x:Key="ValidEntryStyle" TargetType="Entry">
-            <Setter Property="TextColor" Value="BlueViolet" />
+            <Setter Property="TextColor" Value="Aquamarine" />
         </Style>
     </ContentPage.Resources>
-
     <ScrollView>
         <Grid RowDefinitions="1.5*,3*,1*">
 
             <!--  1. Circular User Avatar  -->
             <Border
-                Margin="0,30,0,8"
+                Margin="0,40,0,8"
                 HeightRequest="150"
-                HorizontalOptions="Center"              
+                HorizontalOptions="Center"
                 Stroke="#10B981"
                 StrokeShape="RoundRectangle 75"
                 StrokeThickness="2"
@@ -48,10 +47,11 @@
                             FontSize="12"
                             Text="First Name"
                             TextColor="#4B5563" />
-                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                            <Entry 
+                        <Border Style="{StaticResource FormBorder}">
+                            <Entry
                                 Placeholder="Moshe"
-                                Text="{Binding FirstName}"/>
+                                Style="{StaticResource FormEntry}"
+                                Text="{Binding FirstName}" />
                         </Border>
                     </VerticalStackLayout>
 
@@ -61,8 +61,11 @@
                             FontSize="12"
                             Text="Last Name"
                             TextColor="#4B5563" />
-                        <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                            <Entry Placeholder="Rabbeinu" />
+                        <Border Style="{StaticResource FormBorder}">
+                            <Entry
+                                Placeholder="Rabbeinu"
+                                Style="{StaticResource FormEntry}"
+                                Text="{Binding LastName}" />
                         </Border>
                     </VerticalStackLayout>
                 </Grid>
@@ -74,14 +77,17 @@
                         FontSize="12"
                         Text="Email"
                         TextColor="#4B5563" />
-                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                        <Entry Keyboard="Email" Placeholder="admin@israel.co.il">
-
+                    <Border Style="{StaticResource FormBorder}">
+                        <Entry
+                            Keyboard="Email"
+                            Placeholder="admin@mail.com"
+                            Style="{StaticResource FormEntry}"
+                            Text="{Binding UserEmail}">
                             <Entry.Behaviors>
                                 <toolkit:EmailValidationBehavior
                                     Flags=" ValidateOnValueChanged "
                                     InvalidStyle="{StaticResource InvalidEntryStyle}"
-                                    ValidStyle="{StaticResource ValidEntryStyle}"/>
+                                    ValidStyle="{StaticResource ValidEntryStyle}" />
                             </Entry.Behaviors>
                         </Entry>
                     </Border>
@@ -94,8 +100,24 @@
                         FontSize="12"
                         Text="Password"
                         TextColor="#4B5563" />
-                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                        <Entry IsPassword="True" Placeholder="••••••••" />
+                    <Border Style="{StaticResource FormBorder}">
+                        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                            <Entry
+                                BackgroundColor="Transparent"
+                                IsPassword="{Binding EntryAsPassword}"
+                                Placeholder="Password"
+                                Text="{Binding UserPassword}"
+                                TextColor="Wheat"
+                                VerticalOptions="Center" />
+                            <Button
+                                BackgroundColor="Transparent"
+                                Command="{Binding ShowPasswordCommand}"
+                                FontFamily="MaterialIcons"
+                                FontSize="20"
+                                HorizontalOptions="End"
+                                Text="{Binding PasswordIconCode}"
+                                TextColor="White" />
+                        </Grid>
                     </Border>
                 </VerticalStackLayout>
 
@@ -106,29 +128,35 @@
                         FontSize="12"
                         Text="Mobile Number"
                         TextColor="#4B5563" />
-                    <Border Stroke="#D1D5DB" StrokeShape="RoundRectangle 8">
-                        <Entry Keyboard="Telephone" Placeholder="0525550123" />
+                    <Border Style="{StaticResource FormBorder}">
+                        <Grid ColumnDefinitions="Auto,*" VerticalOptions="Center">
+                            <Picker
+                                Margin="10,0,0,0"
+                                ItemsSource="{Binding MPrefs}"
+                                SelectedItem="{Binding MobilePrefDefault}" />
+
+                            <Entry
+                                Grid.Column="1"
+                                Keyboard="Telephone"
+                                Placeholder="Mobile"
+                                Style="{StaticResource FormEntry}"
+                                Text="{Binding UserMobile}" />
+                        </Grid>
                     </Border>
                 </VerticalStackLayout>
 
                 <!--  10. SignUp Error Message  -->
                 <Label
-                    x:Name="ErrorLabel"
                     FontAttributes="Bold"
                     FontSize="13"
-                    IsVisible="true"
-                    Text="Error: This email is already registered."
+                    IsVisible="{Binding ErrorMessageVisible}"
+                    Text="{Binding ErrorSignUpMessage}"
                     TextColor="#DC2626" />
 
                 <!--  7. SignUp Button  -->
                 <Button
-                    Margin="0,8,0,0"
-                    CornerRadius="8"
-                    FontAttributes="Bold"
-                    HeightRequest="48"
-                    IsEnabled="False"
-                    Text="Sign Up"
-                    TextColor="White" />
+                    Command="{Binding SignUpCommand}"                   
+                    Text="Sign Up" />
 
                 <!--  8 & 9. Have an account? + SignIn  -->
                 <HorizontalStackLayout
@@ -142,13 +170,13 @@
                     <Button
                         Padding="0"
                         BackgroundColor="Transparent"
+                        Command="{Binding GoToSignInCommand}"
                         FontAttributes="Bold"
-                        FontSize="14"
+                        FontSize="16"
                         HeightRequest="30"
                         Text="Sign In"
-                        TextColor="#10B981" />
+                        TextColor="GreenYellow" />
                 </HorizontalStackLayout>
-
             </VerticalStackLayout>
         </Grid>
     </ScrollView>

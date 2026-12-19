@@ -12,7 +12,7 @@ using System.Windows.Input;
 
 namespace HaderaMauiApp.ViewModels
 {
-	public class SignInPageViewModel : ObservableObject
+	public partial class SignInPageViewModel : ObservableObject
 	{
 		#region Properties
 		private INavigation _navigation;		
@@ -23,20 +23,9 @@ namespace HaderaMauiApp.ViewModels
 		private string? _messageText;
 		private bool _isSignInMessageVisible;
 		private Color? _messageColor;
-		private string? _iconPasswordButton;
 
-		public string IconPasswordButton
-		{
-			get { return _iconPasswordButton; }
-			set
-			{
-				if (value != _iconPasswordButton)
-				{
-					_iconPasswordButton = value;
-					OnPropertyChanged();
-				}
-			}
-		}
+		[ObservableProperty] private string? _iconPasswordButton;
+
 		public string MessageText
 		{
 			get { return _messageText; }
@@ -135,7 +124,7 @@ namespace HaderaMauiApp.ViewModels
 
 			ShowPasswordCommand = new Command(TogglePasswordButtonClick);
 			SignInCommand = new Command(OnSignInButtonClick);
-			GoToSignUpCommand = new Command(GoToSignUp);
+			GoToSignUpCommand = new Command(NavigateToSignUp);
 
 			if ((App.Current as App)!.DebugMode)
 			{
@@ -168,9 +157,9 @@ namespace HaderaMauiApp.ViewModels
 				MessageText = "שגיאת התחברות";
 			}
 		}
-		private async void GoToSignUp()
+		private async void NavigateToSignUp()
 		{
-			await _navigation.PushAsync(new SignUpView());
+			await _navigation.PushAsync(new SignUpPage());
 		}
 		#endregion
 
